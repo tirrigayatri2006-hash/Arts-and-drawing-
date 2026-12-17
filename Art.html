@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTIFY - Creative Art World</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8fc;
+    color: #392b43;
+}
+
+header {
+    background: #b58acb;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffe1f0;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    background: linear-gradient(135deg,#f7dff0,#e5d9fa);
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #a56cbd;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #87509f;
+}
+
+section {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+    color: #87509f;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #ddc9e4;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.card h3 {
+    margin: 13px;
+}
+
+#drawing {
+    background: white;
+    border: 2px solid #b58acb;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 700px;
+    height: 350px;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+.tools {
+    margin: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+input[type="color"] {
+    width: 45px;
+    height: 35px;
+}
+
+footer {
+    background: #b58acb;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎨 ARTIFY</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#ideas">Ideas</a>
+        <a href="#studio">Draw</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>Welcome to Artify</h1>
+    <p>Explore your creativity and turn imagination into art.</p>
+    <button onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">
+        Explore Art
+    </button>
+</div>
+
+<section id="gallery">
+    <h2>✨ Art Gallery</h2>
+    <div class="gallery">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=500" alt="Abstract painting">
+            <h3>Abstract Painting</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=500" alt="Classic artwork">
+            <h3>Classic Art</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?w=500" alt="Colorful painting">
+            <h3>Colorful Art</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500" alt="Art supplies">
+            <h3>Creative Art</h3>
+        </div>
+
+    </div>
+</section>
+
+<section id="ideas">
+    <h2>🌸 Drawing Ideas</h2>
+    <div class="gallery">
+        <div class="card">
+            <h3>🌻 Nature Drawing</h3>
+            <p>Flowers, trees and beautiful landscapes.</p>
+        </div>
+        <div class="card">
+            <h3>🦋 Pencil Sketch</h3>
+            <p>Practice pencil sketches and portraits.</p>
+        </div>
+        <div class="card">
+            <h3>🌈 Cartoon Art</h3>
+            <p>Create cute and colourful characters.</p>
+        </div>
+        <div class="card">
+            <h3>🌙 Mandala Art</h3>
+            <p>Explore beautiful geometric patterns.</p>
+        </div>
+    </div>
+</section>
+
+<section id="studio">
+    <h2>🖌️ My Drawing Studio</h2>
+    <p>Draw anything using your mouse or finger!</p>
+
+    <div class="tools">
+        <label>Colour:</label>
+        <input type="color" id="color" value="#9b59b6">
+
+        <label>Brush:</label>
+        <input type="range" id="brush" min="1" max="30" value="5">
+
+        <button onclick="erase()">Eraser</button>
+        <button onclick="clearCanvas()">Clear</button>
+        <button onclick="saveDrawing()">Save Drawing</button>
+    </div>
+
+    <canvas id="drawing" width="700" height="350"></canvas>
+</section>
+
+<section id="about">
+    <h2>💜 About Artify</h2>
+    <p>
+        Artify is a creative space for art lovers.
+        Discover paintings, explore drawing ideas
+        and express your imagination through art.
+    </p>
+</section>
+
+<footer>
+    <h3>🎨 ARTIFY - Creative Art World</h3>
+    <p>Every artist was first an amateur.</p>
+    <p>© 2026 Artify. All Rights Reserved.</p>
+</footer>
+
+<script>
+const canvas = document.getElementById("drawing");
+const ctx = canvas.getContext("2d");
+
+let drawing = false;
+let erasing = false;
+
+function position(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+        x: (e.clientX - rect.left) * canvas.width / rect.width,
+        y: (e.clientY - rect.top) * canvas.height / rect.height
+    };
+}
+
+canvas.addEventListener("pointerdown", (e) => {
+    drawing = true;
+    canvas.setPointerCapture(e.pointerId);
+    const p = position(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+});
+
+canvas.addEventListener("pointermove", (e) => {
+    if (!drawing) return;
+
+    const p = position(e);
+    ctx.lineWidth = document.getElementById("brush").value;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = erasing
+        ? "#ffffff"
+        : document.getElementById("color").value;
+
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+});
+
+function stopDrawing() {
+    drawing = false;
+    ctx.beginPath();
+}
+
+canvas.addEventListener("pointerup", stopDrawing);
+canvas.addEventListener("pointercancel", stopDrawing);
+
+function erase() {
+    erasing = !erasing;
+}
+
+function clearCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function saveDrawing() {
+    const link = document.createElement("a");
+    link.download = "my-artwork.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+}
+</script>
+
+</body>
+</html>
